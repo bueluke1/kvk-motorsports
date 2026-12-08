@@ -105,14 +105,16 @@ form.addEventListener("submit", e => {
   }
   const name = document.getElementById("name").value.trim().split(" ")[0];
   const car = carSelect.value.startsWith("No preference") ? "a machine" : carSelect.value;
+  const how = document.getElementById("tel").value.trim() ? "telephone" : "email";
   const line = mode === "sale"
-    ? `Thank you, ${name}. Sales will send the history file on ${car} and arrange a viewing.`
+    ? `Thank you, ${name}. Sales will send the history file on ${car} by ${how} today.`
     : mode === "transport"
-      ? `Thank you, ${name}. Dispatch is pricing the route and will call within the hour.`
-      : `Thank you, ${name}. A curator is checking ${car} and will telephone within the hour.`;
+      ? `Thank you, ${name}. Dispatch is pricing the route and will reply by ${how} within the hour.`
+      : `Thank you, ${name}. A curator is checking ${car} and will reply by ${how} within the hour.`;
   kvkSend(`${mode === "sale" ? "Purchase" : mode === "transport" ? "Transport" : "Rental"} enquiry — ${car}`, {
     Name: document.getElementById("name").value.trim(),
     Email: document.getElementById("email").value.trim(),
+    Telephone: document.getElementById("tel").value.trim(),
     Service: mode,
     City: document.getElementById("city").value,
     Car: carSelect.value,
