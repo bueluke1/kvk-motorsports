@@ -9,8 +9,37 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add("js");</script>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="KVK Motorsports — Rentals, Sales & Transport" />
+<meta property="og:description" content="Supercar rentals, sales and enclosed transport across D.C., Maryland and Virginia." />
+<meta property="og:image" content="https://bueluke1.github.io/kvk-motorsports/img/mclaren-alt.jpg" />
+<meta property="og:url" content="https://bueluke1.github.io/kvk-motorsports/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#07070a" />
+<link rel="canonical" href="https://bueluke1.github.io/kvk-motorsports/" />
 <link rel="icon" href="kvk-logo.jpeg" />
 <link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"AutoRental",
+  "name":"KVK Motorsports",
+  "description":"Luxury sports car rentals, sales and enclosed transport in Washington D.C., Maryland and Virginia.",
+  "url":"https://bueluke1.github.io/kvk-motorsports/",
+  "logo":"https://bueluke1.github.io/kvk-motorsports/kvk-logo.jpeg",
+  "image":"https://bueluke1.github.io/kvk-motorsports/img/mclaren-alt.jpg",
+  "email":"kvkmotorsportsdmv@gmail.com",
+  "telephone":"+1-202-555-0147",
+  "priceRange":"$$$$",
+  "areaServed":["Washington, D.C.","Maryland","Virginia"],
+  "address":{"@type":"PostalAddress","addressLocality":"Arlington","addressRegion":"VA","addressCountry":"US"},
+  "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},
+  "makesOffer":[
+    {"@type":"Offer","name":"Supercar rental","priceCurrency":"USD","price":"1100"},
+    {"@type":"Offer","name":"Enclosed vehicle transport","priceCurrency":"USD","price":"450"}
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -26,9 +55,13 @@
     <a href="#fleet">Rentals</a>
     <a href="sales.html">Sales</a>
     <a href="transport.html">Transport</a>
+    <a href="#faq">FAQ</a>
     <a href="#reserve">Enquire</a>
   </nav>
   <a class="btn btn-ghost nav-cta" href="#reserve">Reserve <span aria-hidden="true">→</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </header>
 
 <main id="top">
@@ -194,6 +227,38 @@
     </div>
   </section>
 
+
+  <!-- ============ TRANSPORT CALCULATOR ============ -->
+  <section id="transport" class="section">
+    <div class="sechead reveal">
+      <p class="eyebrow">Transport — Instant estimate</p>
+      <h2>Price a move<br /><em>before you call.</em></h2>
+      <p class="secnote">
+        Enclosed, climate-controlled, two cars per rig and insured to five
+        hundred thousand dollars. Pick two cities and the number appears.
+      </p>
+    </div>
+
+    <div class="mini-quote reveal">
+      <div class="mini-controls">
+        <div class="field"><label for="mOrigin">Collection</label><select id="mOrigin"></select></div>
+        <div class="field"><label for="mDest">Delivery</label><select id="mDest"></select></div>
+        <div class="field"><label for="mTrailer">Trailer</label>
+          <select id="mTrailer"><option value="enclosed">Enclosed</option><option value="open">Open</option></select>
+        </div>
+        <div class="field"><label for="mCars">Vehicles</label>
+          <select id="mCars"><option value="1">One car</option><option value="2">Two cars</option></select>
+        </div>
+      </div>
+      <div class="mini-result">
+        <p class="eyebrow" id="mRoute">—</p>
+        <strong id="mTotal">—</strong>
+        <span id="mDetail">—</span>
+        <a class="btn btn-solid" href="transport.html">Full quote and booking</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CITIES ============ -->
   <section id="cities" class="section section-alt">
     <div class="sechead reveal">
@@ -222,12 +287,35 @@
     </div>
   </section>
 
-  <!-- ============ QUOTE ============ -->
-  <section class="quote">
-    <blockquote class="reveal">
-      <p>“They delivered a Speciale to a wet parking garage in Bethesda at seven in the morning and did not blink. I have not called anyone else since.”</p>
-      <footer>— A. Vance, client since 2026</footer>
-    </blockquote>
+  <!-- ============ VOICES ============ -->
+  <section class="section section-alt">
+    <div class="sechead reveal">
+      <p class="eyebrow">Clients</p>
+      <h2>Three hundred weekends,<br />and counting.</h2>
+    </div>
+    <div class="voices">
+      <figure class="voice reveal"><blockquote>They delivered a Speciale to a wet parking garage in Bethesda at seven in the morning and did not blink. I have not called anyone else since.</blockquote><figcaption>A. Vance · Bethesda, MD<span>Rental, since 2026</span></figcaption></figure>
+      <figure class="voice reveal d1"><blockquote>Rented the GT3 for a weekend at Summit Point, bought it on the Tuesday, and they took the whole rental off the price exactly as promised.</blockquote><figcaption>M. Okonjo · Arlington, VA<span>Purchase</span></figcaption></figure>
+      <figure class="voice reveal d2"><blockquote>They moved two cars to Monterey and back, enclosed, with photographs at every stop. The quote on the website was the number on the invoice.</blockquote><figcaption>D. Reyes · Washington, D.C.<span>Transport</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="section">
+    <div class="sechead reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>The things everybody<br />asks first.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Who is allowed to drive?</summary><p>Twenty-five or older, five years licensed, a clean record and full coverage on file. Additional drivers are free; they just have to meet the same bar and be on the agreement before the car moves.</p></details>
+      <details class="reveal"><summary>What is the deposit?</summary><p>A hold between two and ten thousand dollars depending on the car, released within three business days of return. Nothing is charged until a curator confirms availability.</p></details>
+      <details class="reveal"><summary>How many miles do I get?</summary><p>Two hundred a day on a single-day rental, and unlimited on anything three days or longer. Extra miles are billed at cost, and we tell you before you sign.</p></details>
+      <details class="reveal"><summary>What is included in the price?</summary><p>Zero-deductible insurance, tyre, glass and kerb cover, delivery and collection inside the Beltway, a full tank or a full charge, and the handover briefing.</p></details>
+      <details class="reveal"><summary>Can I take it out of state?</summary><p>Yes. Virginia, Maryland, Pennsylvania, the Carolinas and New York are routine. Tell us the route and we will tell you if the car wants a different tyre.</p></details>
+      <details class="reveal"><summary>Does the rental really come off the purchase?</summary><p>Every dollar of it, if you buy the same car within seven days. There is no cap and no paperwork trick.</p></details>
+      <details class="reveal"><summary>Is my car insured in transit?</summary><p>To five hundred thousand dollars, on our policy, with photo surveys at both ends. Certificates are available before collection on request.</p></details>
+      <details class="reveal"><summary>How fast can you deliver?</summary><p>Ninety minutes inside the Beltway when a car is free. Peak weekends in May and September book out two to three weeks ahead.</p></details>
+    </div>
   </section>
 
   <!-- ============ RESERVE ============ -->
@@ -337,6 +425,13 @@
     <p class="credit">Vehicle photography: Wikimedia Commons contributors, CC BY-SA 4.0.</p>
   </div>
 </footer>
+
+<div class="actionbar" aria-label="Contact">
+  <a href="tel:+12025550147"><span>Call</span></a>
+  <a href="sms:+12025550147"><span>Text</span></a>
+  <a href="mailto:kvkmotorsportsdmv@gmail.com"><span>Email</span></a>
+</div>
+
 
 <script src="data.js"></script>
 <script src="app.js"></script>

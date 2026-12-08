@@ -554,3 +554,111 @@ h1 em{color:var(--gold-hi)}
 .quote-lines .is-total dd{font-family:var(--serif);font-size:22px;color:var(--gold-hi)}
 .quote-small{font-size:11px;line-height:1.75;color:var(--muted);margin:0}
 .card-sale a{color:var(--gold);border-bottom:1px solid rgba(201,178,122,.5)}
+
+/* ===========================================================
+   MOBILE MENU · ACTION BAR · HOME CALCULATOR · FAQ · VOICES
+   =========================================================== */
+.burger{
+  display:none;width:44px;height:36px;background:transparent;border:1px solid var(--line);
+  cursor:pointer;position:relative;padding:0;
+}
+.burger span{
+  position:absolute;left:11px;right:11px;height:1px;background:var(--gold);
+  transition:transform .35s ease,opacity .25s ease;
+}
+.burger span:nth-child(1){top:12px}
+.burger span:nth-child(2){top:17.5px}
+.burger span:nth-child(3){top:23px}
+.menu-open .burger span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+
+@media(max-width:860px){
+  .burger{display:block;margin-left:auto}
+  .nav{gap:14px}
+  .links{
+    position:fixed;inset:0 0 auto 0;top:0;padding:96px 28px 36px;
+    flex-direction:column;gap:0;background:rgba(7,7,10,.97);
+    backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+    transform:translateY(-102%);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    display:flex;z-index:-1;
+  }
+  .menu-open .links{transform:none}
+  .links a{
+    font-size:15px;letter-spacing:.16em;padding:18px 0;
+    border-bottom:1px solid var(--line-soft);color:var(--paper);
+  }
+  .links a::after{display:none}
+  body.menu-open{overflow:hidden}
+}
+
+/* contact bar, phones only */
+.actionbar{display:none}
+@media(max-width:860px){
+  .actionbar{
+    display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(7,7,10,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  }
+  .actionbar a{
+    padding:16px 6px;text-align:center;font-size:10.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--paper);border-right:1px solid var(--line-soft);
+  }
+  .actionbar a:last-child{border-right:0}
+  .actionbar a:active{background:var(--gold);color:#0b0b0d}
+  .foot{padding-bottom:84px}
+}
+
+/* ---------- home transport calculator ---------- */
+.mini-quote{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  border:1px solid var(--line);background:var(--ink);
+}
+@media(max-width:860px){.mini-quote{grid-template-columns:1fr}}
+.mini-controls{
+  padding:clamp(24px,3vw,38px);display:grid;gap:20px;
+  grid-template-columns:1fr 1fr;border-right:1px solid var(--line-soft);
+}
+@media(max-width:520px){.mini-controls{grid-template-columns:1fr}}
+@media(max-width:860px){.mini-controls{border-right:0;border-bottom:1px solid var(--line-soft)}}
+.mini-result{
+  padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;gap:12px;
+  justify-content:center;background:linear-gradient(135deg,rgba(201,178,122,.08),transparent 60%);
+}
+.mini-result strong{font-family:var(--serif);font-size:clamp(42px,6vw,66px);font-weight:400;line-height:1;color:var(--gold-hi)}
+.mini-result span{font-size:11.5px;letter-spacing:.12em;color:var(--muted);line-height:1.7}
+.mini-result .btn{margin-top:12px;align-self:flex-start}
+
+/* ---------- FAQ ---------- */
+.faq{border:1px solid var(--line-soft);background:var(--line-soft);display:grid;gap:1px}
+.faq details{background:var(--ink);transition:background .4s ease}
+.faq details[open]{background:var(--ink-3)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:24px 28px;
+  font-family:var(--serif);font-size:21px;color:var(--paper);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";color:var(--gold);font-family:var(--sans);font-size:20px;
+  transition:transform .35s ease;line-height:1;
+}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--gold-hi)}
+.faq p{
+  margin:0;padding:0 28px 26px;max-width:72ch;
+  font-size:14.5px;line-height:1.85;color:rgba(247,245,241,.78);
+}
+
+/* ---------- voices ---------- */
+.voices{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));background:var(--line-soft);border:1px solid var(--line-soft)}
+.voice{background:var(--ink-2);margin:0;padding:38px 30px;display:flex;flex-direction:column;gap:22px;transition:background .5s ease}
+.voice:hover{background:var(--ink-3)}
+.voice blockquote{
+  margin:0;font-family:var(--serif);font-size:21px;line-height:1.5;font-style:italic;color:var(--paper);
+}
+.voice blockquote::before{content:"“";color:var(--gold);margin-right:2px}
+.voice blockquote::after{content:"”";color:var(--gold)}
+.voice figcaption{
+  margin-top:auto;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+}
+.voice figcaption span{display:block;color:var(--muted);letter-spacing:.18em;margin-top:7px}

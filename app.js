@@ -167,3 +167,33 @@ segs.forEach(b => b.addEventListener("click", () => setMode(b.dataset.service)))
 setMode("rental");
 
 kvkInit();
+
+/* ---- mini transport calculator on the home page ---- */
+(function miniQuote(){
+  const o = document.getElementById("mOrigin"), d = document.getElementById("mDest");
+  if(!o || !d) return;
+  const tr = document.getElementById("mTrailer"), cars = document.getElementById("mCars");
+  const route = document.getElementById("mRoute"), total = document.getElementById("mTotal"), detail = document.getElementById("mDetail");
+  const RATE = { dispatch:185, enclosed:{short:2.40,mid:1.35,long:0.95}, open:{short:1.45,mid:0.85,long:0.62}, secondCar:0.62, minimum:450 };
+
+  CITIES.forEach((c,i) => { o.add(new Option(c.name, String(i))); d.add(new Option(c.name, String(i))); });
+  o.value = "0";
+  d.value = String(CITIES.findIndex(c => c.name === "Miami, FL"));
+
+  function run(){
+    const a = CITIES[+o.value], b = CITIES[+d.value];
+    const miles = roadMiles(a, b);
+    if(a === b || miles < 10){
+      route.textContent = "Choose two different cities"; total.textContent = "—"; detail.textContent = "—"; return;
+    }
+    const t = RATE[tr.value];
+    const rate = miles < 300 ? t.short : miles < 1200 ? t.mid : t.long;
+    const n = +cars.value;
+    const sum = Math.max(RATE.minimum, Math.round((RATE.dispatch + miles * rate * (1 + (n-1) * RATE.secondCar)) / 5) * 5);
+    route.textContent = `${a.name} → ${b.name}`;
+    total.textContent = usd(sum);
+    detail.textContent = `${miles.toLocaleString("en-US")} miles · ${n === 2 ? "two cars" : "one car"} · ${tr.value} · insured in transit`;
+  }
+  [o,d,tr,cars].forEach(el => el.addEventListener("change", run));
+  run();
+})();

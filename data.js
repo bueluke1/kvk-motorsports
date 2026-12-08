@@ -2,13 +2,12 @@
    KVK MOTORSPORTS — shared data for every page
    =========================================================== */
 
-/* Where enquiries go. Leave ENDPOINT empty and the forms hand off to the
-   mail client; paste a form endpoint (Formspree, Basin, your own API) and
-   they post there silently instead. */
+/* Where enquiries go. Forms POST straight to the inbox through FormSubmit —
+   no account, no key. Clear ENDPOINT and they fall back to the mail client. */
 const KVK_CONTACT = {
   email: "kvkmotorsportsdmv@gmail.com",
   dispatch: "(202) 555-0147",
-  ENDPOINT: ""
+  ENDPOINT: "https://formsubmit.co/ajax/kvkmotorsportsdmv@gmail.com"
 };
 
 const FLEET = [
@@ -108,6 +107,8 @@ function kvkInit(){
   }, { threshold:.1, rootMargin:"0px 0px -6% 0px" });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
+  kvkMenu();
+
   const nav = document.getElementById("nav");
   if(nav){
     const onScroll = () => nav.classList.toggle("is-stuck", window.scrollY > 40);
@@ -117,19 +118,50 @@ function kvkInit(){
 }
 
 /* ---- shared behaviour: send an enquiry ---- */
-function kvkSend(subject, fields){
-  const body = Object.entries(fields)
-    .filter(([,v]) => v !== "" && v != null)
-    .map(([k,v]) => `${k}: ${v}`).join("\n");
+function kvkMailto(subject, body){
+  window.location.href = `mailto:${KVK_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
-  if(KVK_CONTACT.ENDPOINT){
-    return fetch(KVK_CONTACT.ENDPOINT, {
-      method:"POST",
-      headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-      body: JSON.stringify({ subject, ...fields })
-    }).then(r => r.ok);
+function kvkSend(subject, fields){
+  const clean = Object.fromEntries(
+    Object.entries(fields).filter(([,v]) => v !== "" && v != null)
+  );
+  const body = Object.entries(clean).map(([k,v]) => k + ": " + v).join("\n");
+
+  if(!KVK_CONTACT.ENDPOINT){
+    kvkMailto(subject, body);
+    return Promise.resolve(true);
   }
-  const href = `mailto:${KVK_CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.location.href = href;
-  return Promise.resolve(true);
+
+  return fetch(KVK_CONTACT.ENDPOINT, {
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+    body: JSON.stringify({
+      _subject: subject,
+      _template: "table",
+      _captcha: "false",
+      ...clean
+    })
+  })
+  .then(r => r.json())
+  .then(r => {
+    if(String(r.success) !== "true") throw new Error(r.message || "rejected");
+    return true;
+  })
+  .catch(() => { kvkMailto(subject, body); return false; });
+}
+
+/* ---- mobile menu, shared by every page ---- */
+function kvkMenu(){
+  const burger = document.getElementById("burger");
+  const links = document.querySelector(".links");
+  if(!burger || !links) return;
+  const close = () => { document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded","false"); };
+  burger.addEventListener("click", () => {
+    const open = !document.body.classList.contains("menu-open");
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", close));
+  addEventListener("keydown", e => { if(e.key === "Escape") close(); });
 }
