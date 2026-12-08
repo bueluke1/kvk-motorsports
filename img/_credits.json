@@ -1,0 +1,82 @@
+{
+ "ferrari-296": {
+  "title": "File:Ferrari 296 GTB 1X7A6377.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Ferrari_296_GTB_1X7A6377.jpg/1920px-Ferrari_296_GTB_1X7A6377.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "file": "img/ferrari-296.jpg",
+  "bytes": 436719
+ },
+ "lamborghini-revuelto": {
+  "title": "File:Lamborghini Revuelto DSC 6987.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Lamborghini_Revuelto_DSC_6987.jpg/1920px-Lamborghini_Revuelto_DSC_6987.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "file": "img/lamborghini-revuelto.jpg",
+  "bytes": 522017
+ },
+ "mclaren-750s": {
+  "title": "File:McLaren 750S Spider IMG 2458.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/McLaren_750S_Spider_IMG_2458.jpg/1920px-McLaren_750S_Spider_IMG_2458.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "file": "img/mclaren-750s.jpg",
+  "bytes": 582024
+ },
+ "porsche-gt3rs": {
+  "title": "File:Porsche 911 GT3 RS (2022) 1X7A7164.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Porsche_911_GT3_RS_%282022%29_1X7A7164.jpg/1920px-Porsche_911_GT3_RS_%282022%29_1X7A7164.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "file": "img/porsche-gt3rs.jpg",
+  "bytes": 398182
+ },
+ "aston-db12": {
+  "title": "File:Aston Martin DB12 1X7A1921.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Aston_Martin_DB12_1X7A1921.jpg/1920px-Aston_Martin_DB12_1X7A1921.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "file": "img/aston-db12.jpg",
+  "bytes": 611138
+ },
+ "bentley-continental": {
+  "title": "File:Bentley Continental GT (4th gen.) IMG 0556.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bentley_Continental_GT_%284th_gen.%29_IMG_0556.jpg/1920px-Bentley_Continental_GT_%284th_gen.%29_IMG_0556.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Alexander-93",
+  "license": "CC BY-SA 4.0",
+  "file": "img/bentley-continental.jpg",
+  "bytes": 539154
+ },
+ "rolls-spectre": {
+  "title": "File:Rolls-Royce Spectre, Monaco (20260620-IMG 3854).jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Rolls-Royce_Spectre%2C_Monaco_%2820260620-IMG_3854%29.jpg/1920px-Rolls-Royce_Spectre%2C_Monaco_%2820260620-IMG_3854%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "file": "img/rolls-spectre.jpg",
+  "bytes": 578056
+ },
+ "taycan-turbogt": {
+  "title": "File:Porsche Taycan Turbo GT MYLE Festival 2025 DSC 9442.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Porsche_Taycan_Turbo_GT_MYLE_Festival_2025_DSC_9442.jpg/1920px-Porsche_Taycan_Turbo_GT_MYLE_Festival_2025_DSC_9442.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "file": "img/taycan-turbogt.jpg",
+  "bytes": 692679
+ },
+ "corvette-z06": {
+  "title": "File:2025 Chevrolet Corvette C8 Z06.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2025_Chevrolet_Corvette_C8_Z06.jpg/1920px-2025_Chevrolet_Corvette_C8_Z06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0",
+  "file": "img/corvette-z06.jpg",
+  "bytes": 609171
+ },
+ "hero": {
+  "title": "File:Lamborghini Revuelto DSC 6987.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Lamborghini_Revuelto_DSC_6987.jpg/1920px-Lamborghini_Revuelto_DSC_6987.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0",
+  "file": "img/hero.jpg",
+  "bytes": 522017
+ }
+}

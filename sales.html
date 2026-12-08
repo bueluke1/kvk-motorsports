@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sales — KVK Motorsports</title>
+<meta name="description" content="Supercars for sale from the KVK Motorsports collection. Full in-house history, rental fees credited against purchase. D.C., Maryland, Virginia." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add("js");</script>
+<link rel="icon" href="kvk-logo.jpeg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html">
+    <img class="logo" src="kvk-logo.jpeg" alt="KVK Motorsports" />
+    <span class="brandname">Motorsports<i>D.C. · MD · VA</i></span>
+  </a>
+  <nav class="links" aria-label="Primary">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#fleet">Rentals</a>
+    <a href="sales.html" class="is-here">Sales</a>
+    <a href="transport.html">Transport</a>
+    <a href="index.html#reserve">Enquire</a>
+  </nav>
+  <a class="btn btn-ghost nav-cta" href="#inventory">Inventory <span aria-hidden="true">→</span></a>
+</header>
+
+<main>
+  <section class="pagehead">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="pagehead-inner">
+      <p class="eyebrow reveal">Sales — The Collection</p>
+      <h1 class="reveal d1">Drive it first.<br /><em>Then decide.</em></h1>
+      <p class="lede reveal d2">
+        Every car listed here is owned by KVK and rented by KVK, so the history
+        is ours to show you in full. Rent it for a weekend and the rental comes
+        off the price if you buy.
+      </p>
+      <div class="hero-stats reveal d3">
+        <div><strong id="statCount">—</strong><span>Available now</span></div>
+        <div><strong id="statLow">—</strong><span>From</span></div>
+        <div><strong id="statMiles">—</strong><span>Average miles</span></div>
+        <div><strong>7<i>day</i></strong><span>Return window</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inventory">
+    <div class="sechead reveal">
+      <p class="eyebrow">Inventory</p>
+      <h2>Nine cars, one owner,<br />no third parties.</h2>
+      <p class="secnote">
+        Serviced in our own workshop, retired at twenty thousand miles, sold
+        with the complete file — invoices, tyre dates, corner weights, every
+        rental the car has been on.
+      </p>
+    </div>
+
+    <div class="filters reveal" role="tablist" aria-label="Sort inventory">
+      <button class="chip is-on" data-sort="price-asc" role="tab" aria-selected="true">Price low to high</button>
+      <button class="chip" data-sort="price-desc" role="tab" aria-selected="false">Price high to low</button>
+      <button class="chip" data-sort="miles" role="tab" aria-selected="false">Fewest miles</button>
+      <button class="chip" data-sort="power" role="tab" aria-selected="false">Most power</button>
+    </div>
+
+    <div class="listings" id="listings"></div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="sechead reveal">
+      <p class="eyebrow">Buying</p>
+      <h2>How a purchase works.</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span class="num">I</span><h3>The file</h3><p>Ask for a car and the complete history arrives the same day: invoices, service records, every rental logged against the odometer.</p></li>
+      <li class="reveal d1"><span class="num">II</span><h3>A weekend</h3><p>Take it away on a normal rental. If you buy within seven days, every dollar of that rental is credited against the price.</p></li>
+      <li class="reveal d2"><span class="num">III</span><h3>Inspection</h3><p>Independent PPI welcome at any shop you name. We will deliver the car there on our own trailer at no charge.</p></li>
+      <li class="reveal d3"><span class="num">IV</span><h3>Settlement</h3><p>Wire or financing through our lender, title in your name inside two business days, shipped anywhere in the country.</p></li>
+    </ol>
+
+    <div class="assure reveal">
+      <div><strong>Part exchange</strong><span>We buy and take trades against anything in the inventory, including non-exotics.</span></div>
+      <div><strong>Consignment</strong><span>Sell your car through KVK — photographed, stored, insured and rented only with your consent.</span></div>
+      <div><strong>Nationwide delivery</strong><span>Enclosed transport quoted on the transport page and built into the purchase price.</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="enquire">
+    <div class="reserve-wrap">
+      <div class="reserve-copy reveal">
+        <p class="eyebrow">Enquire</p>
+        <h2>Ask for the file.</h2>
+        <p class="secnote">Sales replies the same business day with history, photographs and an out-the-door figure.</p>
+        <p class="phone">Sales <strong>(202) 555-0147</strong></p>
+        <p class="phone">Email <strong id="salesEmail">sales@kvkmotorsports.com</strong></p>
+      </div>
+      <form class="reserve-form reveal d1" id="salesForm" novalidate>
+        <div class="field"><label for="sname">Name</label><input id="sname" type="text" placeholder="Full name" required /></div>
+        <div class="field"><label for="semail">Email</label><input id="semail" type="email" placeholder="you@domain.com" required /></div>
+        <div class="field"><label for="sphone">Telephone</label><input id="sphone" type="tel" placeholder="(000) 000-0000" /></div>
+        <div class="field"><label for="scar">Car</label><select id="scar"></select></div>
+        <div class="row">
+          <div class="field"><label for="sintent">Interest</label>
+            <select id="sintent">
+              <option>Purchase outright</option>
+              <option>Rent first, then decide</option>
+              <option>Part exchange</option>
+              <option>Financing</option>
+            </select>
+          </div>
+          <div class="field"><label for="strade">Trade-in</label><input id="strade" type="text" placeholder="Year and model, if any" /></div>
+        </div>
+        <div class="field"><label for="snotes">Notes</label><textarea id="snotes" rows="3" placeholder="Inspection shop, timing, delivery city…"></textarea></div>
+        <div class="estimate"><span>Asking price</span><strong id="sPrice">—</strong></div>
+        <button class="btn btn-solid btn-full" type="submit">Request the file</button>
+        <p class="formnote" id="sNote">No obligation. We do not pass your details to anyone.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo logo-lg" src="kvk-logo.jpeg" alt="KVK Motorsports" />
+      <p>Motorsports<em>D.C. · Maryland · Virginia</em></p>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Services</h4><a href="index.html#fleet">Rentals</a><a href="sales.html">Sales</a><a href="transport.html">Transportation</a></div>
+      <div><h4>Collection</h4><a href="index.html#fleet">The fleet</a><a href="#inventory">For sale</a><a href="index.html#service">How it works</a></div>
+      <div><h4>Cities</h4><a href="index.html#cities">Washington, D.C.</a><a href="index.html#cities">Northern Virginia</a><a href="index.html#cities">Maryland</a></div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <p>© 2026 KVK Motorsports LLC — Arlington, Virginia. Licensed rentals, sales and transport.</p>
+    <p>Terms · Privacy · Drivers 25+, five years licensed, full coverage on file.</p>
+    <p class="credit">Vehicle photography: Wikimedia Commons contributors, CC BY-SA 4.0.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="sales.js"></script>
+</body>
+</html>
