@@ -6,7 +6,7 @@
    mail client; paste a form endpoint (Formspree, Basin, your own API) and
    they post there silently instead. */
 const KVK_CONTACT = {
-  email: "sales@kvkmotorsports.com",
+  email: "kvkmotorsportsdmv@gmail.com",
   dispatch: "(202) 555-0147",
   ENDPOINT: ""
 };
